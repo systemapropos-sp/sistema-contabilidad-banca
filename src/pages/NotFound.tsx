@@ -1,21 +1,27 @@
+import { useNavigate } from "react-router";
+import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link } from "react-router";
 
 export default function NotFound() {
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Card className="w-full max-w-sm text-center">
-        <CardHeader>
-          <CardTitle className="text-4xl font-bold">404</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-muted-foreground">Page not found</p>
-          <Button asChild className="w-full">
-            <Link to="/">Back to Home</Link>
+    <div className="flex h-screen items-center justify-center bg-slate-50">
+      <div className="text-center space-y-4">
+        <h1 className="text-8xl font-bold text-slate-200">404</h1>
+        <h2 className="text-xl font-semibold text-slate-700">Pagina no encontrada</h2>
+        <p className="text-sm text-slate-500">La pagina que buscas no existe o no tienes acceso.</p>
+        <div className="flex items-center justify-center gap-3 pt-4">
+          <Button variant="outline" onClick={() => navigate(-1)}>
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Volver
           </Button>
-        </CardContent>
-      </Card>
+          <Button onClick={() => navigate("/")} className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Home className="w-4 h-4 mr-2" />
+            Inicio
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
